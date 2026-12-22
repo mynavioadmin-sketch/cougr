@@ -94,6 +94,15 @@
 
 ### Added
 
+- **Automatic empty-archetype pruning and `ArchetypeWorld::compact` in `cougr_core`** -
+  `ArchetypeWorld` now automatically removes empty archetypes from both
+  `archetypes` and `archetype_index` when the last entity leaves via
+  `despawn_entity`, `remove_component`, or the move path of `add_component`,
+  while keeping archetype IDs monotonically increasing (using checked
+  arithmetic) and never reused. Added `ArchetypeWorld::compact` to remove any
+  legacy empty archetypes from worlds saved before automatic pruning without
+  changing the `Archetype` or `ArchetypeWorld` XDR layouts. (#587)
+
 - **Explicit BN254 Fr conversion helpers in `zk::experimental`.**
   `field_u64_to_scalar` encodes a `u64` canonically, `try_bytes32_to_scalar`
   rejects values at or above the modulus with `ZKError::InvalidScalar` for
